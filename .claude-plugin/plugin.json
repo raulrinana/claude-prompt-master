@@ -1,0 +1,1 @@
+{ "name": "prompt-master-boton", "version": "0.1.1", "description": "Botón Prompt Master sobre la caja del chat: reescribe tu borrador con rol, tarea, contexto y formato antes de enviarlo.", "types": "./types/index.d.ts" }

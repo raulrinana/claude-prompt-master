@@ -1,0 +1,5 @@
+{
+  "name": "mods-locales",
+  "owner": { "name": "raul" },
+  "plugins": [{ "name": "prompt-master-boton", "source": "./" }]
+}
