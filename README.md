@@ -26,3 +26,7 @@ claude plugin install prompt-master-boton --marketplace raulrinana/claude-prompt
 ```
 
 En la app de escritorio: botón **+** junto a la caja del chat → **Plugins** → **Add marketplace**, escribe `raulrinana/claude-prompt-master` y pulsa **Add plugin**.
+
+## Licencia
+
+[MIT](LICENSE): puedes usarlo, modificarlo y compartirlo, conservando el aviso de la licencia.
