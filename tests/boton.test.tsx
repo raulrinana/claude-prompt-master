@@ -6,17 +6,6 @@ const BAND = {
   props: { hasSurvey: false, isCollapsed: false, isWorking: false, maxRows: 10, bodyColumns: 80, scroll: { offset: 0, bodyRows: 10 }, view: {} },
 } as const
 
-test('la herramienta colocar_prompt pone el texto en la caja', async ($, on) => {
-  const rellenos: string[] = []
-  on('prompt.fill', (_, e) => { rellenos.push(e.text); return { isFilled: true, text: e.text } })
-  on('ui.status', () => ({ value: undefined }))
-  on('ui.toast', () => ({ value: undefined }))
-
-  const r = await $.tool.call({ tool: 'mcp__prompt-master-boton__colocar_prompt', texto: '## Rol\nX' } as never)
-  expect(rellenos).toEqual(['## Rol\nX'])
-  expect(JSON.stringify(r)).toContain('colocado')
-})
-
 test('el botón lee el borrador y lo envía a Claude', async ($, on) => {
   const enviados: string[] = []
   const rellenos: string[] = []
@@ -35,6 +24,36 @@ test('el botón lee el borrador y lo envía a Claude', async ($, on) => {
     await ui.press({ key: 'prompt-master' })
     expect(enviados.length).toBe(1)
     expect(enviados[0]).toContain('hazme una web')
+    expect(enviados[0]).toContain('haz la tarea completa')
+    expect(enviados[0]).not.toContain('colocar_prompt')
+    expect(rellenos.at(-1)).toBe('')
     await ui.unmount()
   }
+})
+
+test('si no se puede enviar, el borrador vuelve a la caja', async ($, on) => {
+  const rellenos: string[] = []
+  on('prompt.read', () => ({ value: { text: 'hazme una web', cursor: 13 } }))
+  on('prompt.fill', (_, e) => { rellenos.push(e.text); return { isFilled: true, text: e.text } })
+  on('prompt.submit', () => { throw new Error('sin conexión') })
+  on('ui.status', () => ({ value: undefined }))
+  on('ui.toast', () => ({ value: undefined }))
+
+  const ui = await $.ui.mount({ ...BAND, surface: 'desktop' })
+  await ui.press({ key: 'prompt-master' })
+  expect(rellenos.at(-1)).toBe('hazme una web')
+  await ui.unmount()
+})
+
+// El motor solo deja enviar desde un comando que haya escrito la persona, y aquí no
+// la hay: se comprueba que recoge el texto y que, al no poder enviarlo, no lo pierde.
+test('/mejorar-prompt recoge el texto escrito detrás', async ($, on) => {
+  const rellenos: string[] = []
+  on('prompt.read', () => ({ value: { text: '', cursor: 0 } }))
+  on('prompt.fill', (_, e) => { rellenos.push(e.text); return { isFilled: true, text: e.text } })
+  on('ui.status', () => ({ value: undefined }))
+  on('ui.toast', () => ({ value: undefined }))
+
+  await $.command.run({ command: 'mejorar-prompt', args: 'dime 3 ideas' } as never)
+  expect(rellenos.at(-1)).toBe('dime 3 ideas')
 })

@@ -1,15 +1,16 @@
 # Prompt Master para Claude Code
 
-Mod de Claude Code que añade un botón **✨ Prompt Master** encima de la caja del chat. Convierte un borrador escrito deprisa en un prompt claro antes de enviarlo.
+Mod de Claude Code que añade un botón **✨ Prompt Master** encima de la caja del chat. Convierte un borrador escrito deprisa en un prompt claro y lo ejecuta al momento, con un solo clic.
 
 ## Cómo se usa
 
 1. Escribe tu borrador en la caja del chat, sin enviarlo.
-2. Pulsa **✨ Prompt Master** (o escribe `/mejorar-prompt`).
-3. Claude lee el borrador, te pregunta lo que falte (como mucho 4 preguntas) y lo reescribe con esta estructura: **Rol**, **Tarea**, **Contexto** y **Formato**.
-4. El prompt reescrito aparece en la caja del chat. Lo revisas y lo envías tú.
+2. Pulsa **✨ Prompt Master** (o escribe `/mejorar-prompt` seguido de tu texto).
+3. Claude lo reescribe con esta estructura: **Rol**, **Tarea**, **Contexto** y **Formato**, te enseña el resultado y se pone a hacer la tarea en el mismo turno. No tienes que pulsar nada más.
 
-Cada uso gasta un turno normal de Claude en tu sesión. El mod no envía tu texto a ningún otro servicio. Las preguntas y los prompts salen en español.
+Si falta algún dato, Claude elige lo más razonable y te dice qué ha supuesto. Las acciones delicadas (borrar, publicar, pagar…) te las sigue consultando.
+
+Cada uso gasta un turno normal de Claude en tu sesión. El mod no envía tu texto a ningún otro servicio. Las instrucciones del mod están en español.
 
 ## Instalación
 
