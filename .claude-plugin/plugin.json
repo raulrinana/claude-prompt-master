@@ -1,1 +1,1 @@
-{ "name": "prompt-master-boton", "version": "0.2.0", "license": "MIT", "description": "Botón Prompt Master sobre la caja del chat: mejora tu borrador con rol, tarea, contexto y formato y lo ejecuta al momento.", "types": "./types/index.d.ts" }
+{ "name": "prompt-master-boton", "version": "0.3.0", "license": "MIT", "description": "Botón Prompt Master sobre la caja del chat: mejora tu borrador con rol, tarea, contexto y formato y lo ejecuta al momento.", "types": "./types/index.d.ts" }

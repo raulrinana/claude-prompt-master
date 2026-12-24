@@ -8,6 +8,8 @@ Mod de Claude Code que añade un botón **✨ Prompt Master** encima de la caja 
 2. Pulsa **✨ Prompt Master** (o escribe `/mejorar-prompt` seguido de tu texto).
 3. Claude lo reescribe con esta estructura: **Rol**, **Tarea**, **Contexto** y **Formato**, te enseña el resultado y se pone a hacer la tarea en el mismo turno. No tienes que pulsar nada más.
 
+**Tiene prioridad sobre todo.** Si Claude está ocupado, el botón para lo que esté haciendo, descarta los mensajes que esperaban en cola en esa sesión y se pone con tu texto. No deshace lo que ya estuviera hecho.
+
 Si falta algún dato, Claude elige lo más razonable y te dice qué ha supuesto. Las acciones delicadas (borrar, publicar, pagar…) te las sigue consultando.
 
 Cada uso gasta un turno normal de Claude en tu sesión. El mod no envía tu texto a ningún otro servicio. Las instrucciones del mod están en español.
